@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+
+const accent = 'text-amber-400';
+const accentBg = 'bg-amber-400';
+const accentBorder = 'border-amber-400';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="The Hangar — tech-enabled indoor football. Gamified kids coaching and social tech-tracked nights for adults. Opening Cumbernauld 2026." />
+		<title>The Hangar — Tech-enabled indoor football. Opening Cumbernauld 2026.</title>
+		<meta property="og:title" content="The Hangar — Tech-enabled indoor football" />
+		<meta property="og:description" content="Gamified kids coaching and social tech-tracked nights for adults. Opening Cumbernauld 2026." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://thehangar.football" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+		<style>
+			body {
+				background-color: #020617;
+				background-image:
+					linear-gradient(rgba(255, 191, 0, 0.04) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(255, 191, 0, 0.04) 1px, transparent 1px);
+				background-size: 64px 64px;
+				background-position: center;
+			}
+		</style>
+	</head>
+	<body class="text-slate-100 antialiased min-h-screen" style="font-family: 'Inter', system-ui, -apple-system, sans-serif;">
+
+		<!-- Top nav -->
+		<header class="absolute top-0 inset-x-0 z-10">
+			<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+				<a href="#" class="font-black tracking-tight text-lg uppercase">
+					The Hangar<span class={accent}>.</span>
+				</a>
+				<a href="#waitlist" class={`hidden sm:inline-flex items-center text-sm font-semibold uppercase tracking-wider ${accent} hover:text-amber-300 transition-colors`}>
+					Join the waitlist →
+				</a>
+			</nav>
+		</header>
+
+		<!-- Hero -->
+		<section class="min-h-screen flex items-center px-6 pt-24 pb-16">
+			<div class="max-w-6xl mx-auto w-full">
+				<div class={`inline-flex items-center gap-3 px-4 py-2 border ${accentBorder} rounded-full mb-10`}>
+					<span class={`w-2 h-2 rounded-full ${accentBg} animate-pulse`}></span>
+					<span class={`uppercase tracking-[0.25em] text-xs font-bold ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
+						Opening 2026 · Cumbernauld
+					</span>
+				</div>
+
+				<h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[1.02] max-w-4xl">
+					Football,<br />
+					<span class={accent}>gamified.</span><br />
+					Football, <span class={accent}>social.</span>
+				</h1>
+
+				<p class="mt-10 text-xl sm:text-2xl text-slate-300 max-w-2xl leading-relaxed">
+					A new kind of indoor football venue. Wearable-tech-tracked coaching for kids. Tech-driven social nights for adults. Born in Cumbernauld, built for everywhere.
+				</p>
+
+				<div class="mt-12 flex flex-wrap gap-4">
+					<a href="#waitlist" class={`inline-flex items-center px-7 py-4 ${accentBg} text-slate-950 font-bold rounded-full hover:bg-amber-300 transition-colors uppercase tracking-wider text-sm`}>
+						Join the waitlist
+					</a>
+					<a href="#what" class="inline-flex items-center px-7 py-4 border border-slate-700 text-slate-200 font-medium rounded-full hover:border-slate-500 hover:text-white transition-colors">
+						What is The Hangar? →
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- What -->
+		<section id="what" class="px-6 py-24 sm:py-32 border-t border-slate-900">
+			<div class="max-w-6xl mx-auto">
+				<p class={`uppercase tracking-[0.25em] text-xs font-bold mb-16 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
+					→ What we're building
+				</p>
+
+				<div class="grid md:grid-cols-2 gap-8">
+
+					<!-- Academy -->
+					<div class="p-10 border border-slate-800 rounded-2xl bg-slate-950/50 hover:border-amber-400/40 transition-colors">
+						<p class={`uppercase tracking-[0.2em] text-xs font-bold mb-6 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
+							01 · For kids
+						</p>
+						<h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-6">
+							Hangar Academy
+						</h2>
+						<p class="text-slate-300 leading-relaxed text-lg mb-6">
+							Coaching for kids 5-14, gamified end-to-end. Every player wears a tracker. Every session generates stats — top speed, sprint count, shot speed, drill accuracy. Personal bests. Leaderboards. Weekly progress reports for parents.
+						</p>
+						<p class="text-slate-400 leading-relaxed">
+							Think Strava for football, built for kids who want to see themselves get better.
+						</p>
+					</div>
+
+					<!-- Leagues -->
+					<div class="p-10 border border-slate-800 rounded-2xl bg-slate-950/50 hover:border-amber-400/40 transition-colors">
+						<p class={`uppercase tracking-[0.2em] text-xs font-bold mb-6 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
+							02 · For adults
+						</p>
+						<h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-6">
+							Hangar Leagues
+						</h2>
+						<p class="text-slate-300 leading-relaxed text-lg mb-6">
+							Football, but it's a night out. Tech-tracked shooting drills with live leaderboards. Music-led skills battle nights. Casual 7-a-side leagues. Food, drinks, sound system — built for groups.
+						</p>
+						<p class="text-slate-400 leading-relaxed">
+							TopGolf energy, Flight Club ambition, football at the centre.
+						</p>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+		<!-- Waitlist -->
+		<section id="waitlist" class="px-6 py-24 sm:py-32 border-t border-slate-900">
+			<div class="max-w-3xl mx-auto text-center">
+				<p class={`uppercase tracking-[0.25em] text-xs font-bold mb-8 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
+					→ Be there first
+				</p>
+				<h2 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight mb-6">
+					Get notified when<br />we open the doors.
+				</h2>
+				<p class="text-lg text-slate-300 mb-10 max-w-xl mx-auto leading-relaxed">
+					Founding members get early access to bookings, launch-week sessions, and lifetime discount on Academy passes.
+				</p>
+
+				<form action="https://formspree.io/f/PLACEHOLDER" method="POST" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+					<input
+						type="email"
+						name="email"
+						required
+						placeholder="your@email.com"
+						class="flex-1 px-6 py-4 bg-slate-900 border border-slate-800 rounded-full text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
+					/>
+					<button
+						type="submit"
+						class={`px-7 py-4 ${accentBg} text-slate-950 font-bold rounded-full hover:bg-amber-300 transition-colors uppercase tracking-wider text-sm whitespace-nowrap`}
+					>
+						Notify me
+					</button>
+				</form>
+				<p class="mt-6 text-xs text-slate-500" style="font-family: 'JetBrains Mono', monospace;">
+					No spam. One email when we launch. Unsubscribe anytime.
+				</p>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="px-6 py-16 border-t border-slate-900">
+			<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+				<div class="flex items-center gap-3">
+					<span class="font-black tracking-tight uppercase text-sm">
+						The Hangar<span class={accent}>.</span>
+					</span>
+					<span class="text-slate-600 text-sm" style="font-family: 'JetBrains Mono', monospace;">
+						/ thehangar.football
+					</span>
+				</div>
+				<div class="flex items-center gap-6 text-sm text-slate-500" style="font-family: 'JetBrains Mono', monospace;">
+					<span>Cumbernauld · Scotland</span>
+					<span class="text-slate-700">·</span>
+					<a href="mailto:hello@thehangar.football" class="hover:text-amber-400 transition-colors">hello@thehangar.football</a>
+				</div>
+			</div>
+			<div class="max-w-6xl mx-auto mt-8 pt-8 border-t border-slate-900 text-xs text-slate-600" style="font-family: 'JetBrains Mono', monospace;">
+				© 2026 The Hangar · A JP McNeil &amp; Nicky Boyle venture
+			</div>
+		</footer>
+
+	</body>
+</html>
