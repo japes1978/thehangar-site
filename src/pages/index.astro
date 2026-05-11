@@ -17,6 +17,17 @@ import '../styles/global.css';
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+		<script is:inline>
+			(function () {
+				try {
+					var t = localStorage.getItem('the-hangar-team');
+					if (t !== 'volt' && t !== 'illume') t = 'volt';
+					document.documentElement.setAttribute('data-team', t);
+				} catch (e) {
+					document.documentElement.setAttribute('data-team', 'volt');
+				}
+			})();
+		</script>
 		<style>
 			:root {
 				--ink: #0B0C0E;
@@ -24,11 +35,54 @@ import '../styles/global.css';
 				--line: #2E343C;
 				--concrete: #ECE9E2;
 				--concrete-2: #DAD6CC;
-				--volt: #D6FF3D;
-				--magenta: #FF2D87;
+				--accent: #D6FF3D;
+				--accent-deep: #B6E300;
 				--display: "Big Shoulders Display", "Anton", "Oswald", sans-serif;
 				--grotesk: "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;
 				--mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+			}
+			html[data-team="illume"] {
+				--accent: #FF6B00;
+				--accent-deep: #DD5A00;
+			}
+			.team-toggle {
+				display: inline-flex;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				padding: 4px;
+				gap: 4px;
+				background: var(--ink-2);
+			}
+			.team-toggle button {
+				font-family: var(--mono);
+				font-size: 10px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.2em;
+				padding: 8px 14px;
+				border-radius: 999px;
+				border: 0;
+				background: transparent;
+				color: var(--concrete-2);
+				cursor: pointer;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				transition: background 120ms, color 120ms;
+			}
+			.team-toggle button .sw {
+				width: 8px; height: 8px; border-radius: 999px;
+			}
+			.team-toggle button[data-team="volt"] .sw { background: #D6FF3D; }
+			.team-toggle button[data-team="illume"] .sw { background: #FF6B00; }
+			html[data-team="volt"] .team-toggle button[data-team="volt"],
+			html:not([data-team="illume"]) .team-toggle button[data-team="volt"] {
+				background: var(--accent);
+				color: var(--ink);
+			}
+			html[data-team="illume"] .team-toggle button[data-team="illume"] {
+				background: var(--accent);
+				color: var(--ink);
 			}
 			body {
 				background-color: var(--ink);
@@ -92,7 +146,7 @@ import '../styles/global.css';
 				gap: 14px;
 			}
 			.ticker .ti-dot {
-				width: 6px; height: 6px; background: var(--volt); border-radius: 999px;
+				width: 6px; height: 6px; background: var(--accent); border-radius: 999px;
 			}
 			@keyframes scroll {
 				from { transform: translateX(0); }
@@ -104,34 +158,35 @@ import '../styles/global.css';
 				font-size: clamp(48px, 6vw, 88px);
 				line-height: 1;
 				letter-spacing: -0.02em;
-				color: var(--volt);
+				color: var(--accent);
 			}
 		</style>
 	</head>
 	<body class="antialiased min-h-screen">
 
 		<header class="absolute top-0 inset-x-0 z-10">
-			<nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+			<nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between gap-4">
 				<div class="flex items-center gap-3">
-					<span class="w-2 h-2 rounded-full" style="background: var(--volt)"></span>
-					<span class="display font-black text-lg">The Hangar<span style="color: var(--volt)">.</span></span>
+					<span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
+					<span class="display font-black text-lg">The Hangar<span style="color: var(--accent)">.</span></span>
 				</div>
-				<a href="#waitlist" class="hidden sm:inline-flex items-center eyebrow hover:opacity-80 transition-opacity" style="color: var(--volt)">
-					Join the waitlist →
-				</a>
+				<div class="team-toggle" role="group" aria-label="Choose your team">
+					<button type="button" data-team="volt" aria-label="Team Volt"><span class="sw"></span>Team Volt</button>
+					<button type="button" data-team="illume" aria-label="Team Illume"><span class="sw"></span>Team Illume</button>
+				</div>
 			</nav>
 		</header>
 
 		<section class="min-h-screen flex flex-col justify-center px-6 pt-24 pb-12">
 			<div class="max-w-7xl mx-auto w-full">
-				<div class="eyebrow mb-10" style="color: var(--volt)">
+				<div class="eyebrow mb-10" style="color: var(--accent)">
 					001 / The Hangar · Opening Cumbernauld 2026
 				</div>
 
 				<h1 class="hero-h1">
 					Step<br />
 					on the<br />
-					<span style="color: var(--volt)">pitch.</span>
+					<span style="color: var(--accent)">pitch.</span>
 				</h1>
 
 				<div class="mt-14 grid md:grid-cols-12 gap-8 items-start">
@@ -159,7 +214,7 @@ import '../styles/global.css';
 				</div>
 
 				<div class="mt-14 flex flex-wrap gap-4">
-					<a href="#waitlist" class="inline-flex items-center px-8 py-4 font-bold uppercase tracking-wider text-sm" style="background: var(--volt); color: var(--ink)">
+					<a href="#waitlist" class="inline-flex items-center px-8 py-4 font-bold uppercase tracking-wider text-sm" style="background: var(--accent); color: var(--ink)">
 						Join the waitlist
 					</a>
 					<a href="#what" class="inline-flex items-center px-8 py-4 border font-medium" style="border-color: var(--line); color: var(--concrete)">
@@ -218,9 +273,9 @@ import '../styles/global.css';
 		<section id="what" class="px-6 py-24 sm:py-32">
 			<div class="max-w-7xl mx-auto">
 				<div class="mb-16">
-					<div class="eyebrow mb-6" style="color: var(--volt)">→ 02 / What we're building</div>
+					<div class="eyebrow mb-6" style="color: var(--accent)">→ 02 / What we're building</div>
 					<h2 class="section-h2 max-w-3xl">
-						One venue.<br />Two products.<br /><span style="color: var(--volt)">One data layer.</span>
+						One venue.<br />Two products.<br /><span style="color: var(--accent)">One data layer.</span>
 					</h2>
 				</div>
 
@@ -228,10 +283,10 @@ import '../styles/global.css';
 
 					<div class="p-10 border rounded-2xl" style="background: var(--ink-2); border-color: var(--line)">
 						<div class="flex items-center justify-between mb-8">
-							<div class="eyebrow" style="color: var(--volt)">01 · For kids</div>
+							<div class="eyebrow" style="color: var(--accent)">01 · For kids</div>
 							<div class="mono text-xs" style="color: var(--concrete-2)">ACADEMY</div>
 						</div>
-						<h3 class="card-h mb-6">Hangar<br /><span style="color: var(--volt)">Academy.</span></h3>
+						<h3 class="card-h mb-6">Hangar<br /><span style="color: var(--accent)">Academy.</span></h3>
 						<p class="text-lg leading-relaxed mb-5" style="color: var(--concrete)">
 							Coaching for kids 5-14, gamified end-to-end. Every player wears a tracker. Every session generates stats — top speed, sprint count, shot speed, drill accuracy. Personal bests. Leaderboards. Weekly progress reports for parents.
 						</p>
@@ -242,10 +297,10 @@ import '../styles/global.css';
 
 					<div class="p-10 border rounded-2xl" style="background: var(--ink-2); border-color: var(--line)">
 						<div class="flex items-center justify-between mb-8">
-							<div class="eyebrow" style="color: var(--magenta)">02 · For adults</div>
+							<div class="eyebrow" style="color: var(--accent)">02 · For adults</div>
 							<div class="mono text-xs" style="color: var(--concrete-2)">LEAGUES</div>
 						</div>
-						<h3 class="card-h mb-6">Hangar<br /><span style="color: var(--magenta)">Leagues.</span></h3>
+						<h3 class="card-h mb-6">Hangar<br /><span style="color: var(--accent)">Leagues.</span></h3>
 						<p class="text-lg leading-relaxed mb-5" style="color: var(--concrete)">
 							Football, but it's a night out. Tech-tracked shooting drills with live leaderboards. Music-led skills battle nights. Casual 7-a-side leagues. Food, drinks, sound system — built for groups.
 						</p>
@@ -260,9 +315,9 @@ import '../styles/global.css';
 
 		<section id="waitlist" class="px-6 py-24 sm:py-32 border-t" style="border-color: var(--line)">
 			<div class="max-w-3xl mx-auto text-center">
-				<div class="eyebrow mb-8" style="color: var(--volt)">→ 03 / Be there first</div>
+				<div class="eyebrow mb-8" style="color: var(--accent)">→ 03 / Be there first</div>
 				<h2 class="section-h2 mb-8">
-					Get notified<br />when we open<br /><span style="color: var(--volt)">the doors.</span>
+					Get notified<br />when we open<br /><span style="color: var(--accent)">the doors.</span>
 				</h2>
 				<p class="text-lg mb-10 max-w-xl mx-auto leading-relaxed" style="color: var(--concrete-2)">
 					Founding members get early access to bookings, launch-week sessions, and lifetime discount on Academy passes.
@@ -280,7 +335,7 @@ import '../styles/global.css';
 					<button
 						type="submit"
 						class="px-8 py-4 font-bold uppercase tracking-wider text-sm whitespace-nowrap"
-						style="background: var(--volt); color: var(--ink)"
+						style="background: var(--accent); color: var(--ink)"
 					>
 						Notify me
 					</button>
@@ -294,9 +349,9 @@ import '../styles/global.css';
 		<footer class="px-6 py-16 border-t" style="border-color: var(--line)">
 			<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
 				<div class="flex items-center gap-3">
-					<span class="w-2 h-2 rounded-full" style="background: var(--volt)"></span>
+					<span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
 					<span class="display font-black uppercase text-sm">
-						The Hangar<span style="color: var(--volt)">.</span>
+						The Hangar<span style="color: var(--accent)">.</span>
 					</span>
 					<span class="mono text-sm" style="color: var(--concrete-2); opacity: 0.6">/ thehangar.football</span>
 				</div>
@@ -311,5 +366,14 @@ import '../styles/global.css';
 			</div>
 		</footer>
 
+		<script is:inline>
+			document.querySelectorAll('.team-toggle button').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					var t = btn.getAttribute('data-team');
+					document.documentElement.setAttribute('data-team', t);
+					try { localStorage.setItem('the-hangar-team', t); } catch (e) {}
+				});
+			});
+		</script>
 	</body>
 </html>
