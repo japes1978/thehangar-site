@@ -1,9 +1,5 @@
 ---
 import '../styles/global.css';
-
-const accent = 'text-amber-400';
-const accentBg = 'bg-amber-400';
-const accentBorder = 'border-amber-400';
 ---
 
 <html lang="en">
@@ -12,108 +8,248 @@ const accentBorder = 'border-amber-400';
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="The Hangar — tech-enabled indoor football. Gamified kids coaching and social tech-tracked nights for adults. Opening Cumbernauld 2026." />
-		<title>The Hangar — Tech-enabled indoor football. Opening Cumbernauld 2026.</title>
-		<meta property="og:title" content="The Hangar — Tech-enabled indoor football" />
-		<meta property="og:description" content="Gamified kids coaching and social tech-tracked nights for adults. Opening Cumbernauld 2026." />
+		<meta name="description" content="The Hangar — tech-enabled indoor football. Gamified, wearable-tracked coaching for kids. Tech-driven social nights for adults. Opening Cumbernauld 2026." />
+		<title>The Hangar — Step on the pitch. Cumbernauld 2026.</title>
+		<meta property="og:title" content="The Hangar — Step on the pitch." />
+		<meta property="og:description" content="A tech-enabled, experience-led indoor football brand. Warehouse heritage, data-rich. Cumbernauld 2026." />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://thehangar.football" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 		<style>
+			:root {
+				--ink: #0B0C0E;
+				--ink-2: #15181C;
+				--line: #2E343C;
+				--concrete: #ECE9E2;
+				--concrete-2: #DAD6CC;
+				--volt: #D6FF3D;
+				--magenta: #FF2D87;
+				--display: "Big Shoulders Display", "Anton", "Oswald", sans-serif;
+				--grotesk: "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+				--mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+			}
 			body {
-				background-color: #020617;
-				background-image:
-					linear-gradient(rgba(255, 191, 0, 0.04) 1px, transparent 1px),
-					linear-gradient(90deg, rgba(255, 191, 0, 0.04) 1px, transparent 1px);
-				background-size: 64px 64px;
-				background-position: center;
+				background-color: var(--ink);
+				color: var(--concrete);
+				font-family: var(--grotesk);
+			}
+			.display { font-family: var(--display); text-transform: uppercase; letter-spacing: -0.01em; }
+			.mono { font-family: var(--mono); }
+			.hero-h1 {
+				font-family: var(--display);
+				font-weight: 900;
+				text-transform: uppercase;
+				font-size: clamp(72px, 14vw, 220px);
+				line-height: 0.85;
+				letter-spacing: -0.02em;
+			}
+			.section-h2 {
+				font-family: var(--display);
+				font-weight: 900;
+				text-transform: uppercase;
+				font-size: clamp(40px, 6vw, 80px);
+				line-height: 0.95;
+				letter-spacing: -0.01em;
+			}
+			.card-h {
+				font-family: var(--display);
+				font-weight: 900;
+				text-transform: uppercase;
+				font-size: clamp(36px, 4vw, 56px);
+				line-height: 0.95;
+				letter-spacing: -0.01em;
+			}
+			.eyebrow {
+				font-family: var(--mono);
+				text-transform: uppercase;
+				letter-spacing: 0.25em;
+				font-size: 11px;
+				font-weight: 700;
+			}
+			.ticker {
+				overflow: hidden;
+				border-top: 1px solid var(--line);
+				border-bottom: 1px solid var(--line);
+				background: var(--ink-2);
+				padding: 14px 0;
+			}
+			.ticker-strip {
+				display: inline-flex;
+				gap: 48px;
+				white-space: nowrap;
+				animation: scroll 60s linear infinite;
+			}
+			.ticker .item {
+				font-family: var(--mono);
+				font-size: 11px;
+				letter-spacing: 0.2em;
+				text-transform: uppercase;
+				color: var(--concrete-2);
+				display: inline-flex;
+				align-items: center;
+				gap: 14px;
+			}
+			.ticker .ti-dot {
+				width: 6px; height: 6px; background: var(--volt); border-radius: 999px;
+			}
+			@keyframes scroll {
+				from { transform: translateX(0); }
+				to { transform: translateX(-50%); }
+			}
+			.stat-num {
+				font-family: var(--display);
+				font-weight: 900;
+				font-size: clamp(48px, 6vw, 88px);
+				line-height: 1;
+				letter-spacing: -0.02em;
+				color: var(--volt);
 			}
 		</style>
 	</head>
-	<body class="text-slate-100 antialiased min-h-screen" style="font-family: 'Inter', system-ui, -apple-system, sans-serif;">
+	<body class="antialiased min-h-screen">
 
-		<!-- Top nav -->
 		<header class="absolute top-0 inset-x-0 z-10">
-			<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-				<a href="#" class="font-black tracking-tight text-lg uppercase">
-					The Hangar<span class={accent}>.</span>
-				</a>
-				<a href="#waitlist" class={`hidden sm:inline-flex items-center text-sm font-semibold uppercase tracking-wider ${accent} hover:text-amber-300 transition-colors`}>
+			<nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+				<div class="flex items-center gap-3">
+					<span class="w-2 h-2 rounded-full" style="background: var(--volt)"></span>
+					<span class="display font-black text-lg">The Hangar<span style="color: var(--volt)">.</span></span>
+				</div>
+				<a href="#waitlist" class="hidden sm:inline-flex items-center eyebrow hover:opacity-80 transition-opacity" style="color: var(--volt)">
 					Join the waitlist →
 				</a>
 			</nav>
 		</header>
 
-		<!-- Hero -->
-		<section class="min-h-screen flex items-center px-6 pt-24 pb-16">
-			<div class="max-w-6xl mx-auto w-full">
-				<div class={`inline-flex items-center gap-3 px-4 py-2 border ${accentBorder} rounded-full mb-10`}>
-					<span class={`w-2 h-2 rounded-full ${accentBg} animate-pulse`}></span>
-					<span class={`uppercase tracking-[0.25em] text-xs font-bold ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
-						Opening 2026 · Cumbernauld
-					</span>
+		<section class="min-h-screen flex flex-col justify-center px-6 pt-24 pb-12">
+			<div class="max-w-7xl mx-auto w-full">
+				<div class="eyebrow mb-10" style="color: var(--volt)">
+					001 / The Hangar · Opening Cumbernauld 2026
 				</div>
 
-				<h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[1.02] max-w-4xl">
-					Football,<br />
-					<span class={accent}>gamified.</span><br />
-					Football, <span class={accent}>social.</span>
+				<h1 class="hero-h1">
+					Step<br />
+					on the<br />
+					<span style="color: var(--volt)">pitch.</span>
 				</h1>
 
-				<p class="mt-10 text-xl sm:text-2xl text-slate-300 max-w-2xl leading-relaxed">
-					A new kind of indoor football venue. Wearable-tech-tracked coaching for kids. Tech-driven social nights for adults. Born in Cumbernauld, built for everywhere.
-				</p>
+				<div class="mt-14 grid md:grid-cols-12 gap-8 items-start">
+					<p class="md:col-span-7 text-xl sm:text-2xl leading-snug" style="color: var(--concrete-2)">
+						A tech-enabled, experience-led indoor football brand. Warehouse heritage, data-rich, equally credible to parents and to mates.
+					</p>
+					<dl class="md:col-span-5 grid grid-cols-2 gap-x-6 gap-y-5 mono text-xs uppercase tracking-widest" style="color: var(--concrete-2)">
+						<div>
+							<dt class="font-bold mb-1" style="color: var(--concrete)">Founded</dt>
+							<dd>Cumbernauld · 2026</dd>
+						</div>
+						<div>
+							<dt class="font-bold mb-1" style="color: var(--concrete)">Format</dt>
+							<dd>3G 7-a-side + tech stations</dd>
+						</div>
+						<div>
+							<dt class="font-bold mb-1" style="color: var(--concrete)">Roll-out</dt>
+							<dd>150–200 UK sites</dd>
+						</div>
+						<div>
+							<dt class="font-bold mb-1" style="color: var(--concrete)">Domain</dt>
+							<dd>thehangar.football</dd>
+						</div>
+					</dl>
+				</div>
 
-				<div class="mt-12 flex flex-wrap gap-4">
-					<a href="#waitlist" class={`inline-flex items-center px-7 py-4 ${accentBg} text-slate-950 font-bold rounded-full hover:bg-amber-300 transition-colors uppercase tracking-wider text-sm`}>
+				<div class="mt-14 flex flex-wrap gap-4">
+					<a href="#waitlist" class="inline-flex items-center px-8 py-4 font-bold uppercase tracking-wider text-sm" style="background: var(--volt); color: var(--ink)">
 						Join the waitlist
 					</a>
-					<a href="#what" class="inline-flex items-center px-7 py-4 border border-slate-700 text-slate-200 font-medium rounded-full hover:border-slate-500 hover:text-white transition-colors">
+					<a href="#what" class="inline-flex items-center px-8 py-4 border font-medium" style="border-color: var(--line); color: var(--concrete)">
 						What is The Hangar? →
 					</a>
 				</div>
 			</div>
 		</section>
 
-		<!-- What -->
-		<section id="what" class="px-6 py-24 sm:py-32 border-t border-slate-900">
-			<div class="max-w-6xl mx-auto">
-				<p class={`uppercase tracking-[0.25em] text-xs font-bold mb-16 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
-					→ What we're building
-				</p>
+		<div class="ticker">
+			<div class="ticker-strip">
+				<span class="item"><span class="ti-dot"></span>Top speed 27.4 km/h</span>
+				<span class="item"><span class="ti-dot"></span>Shot speed 81 km/h</span>
+				<span class="item"><span class="ti-dot"></span>412 passes completed</span>
+				<span class="item"><span class="ti-dot"></span>6.2 km covered</span>
+				<span class="item"><span class="ti-dot"></span>Accuracy 78%</span>
+				<span class="item"><span class="ti-dot"></span>New personal best</span>
+				<span class="item"><span class="ti-dot"></span>Level 14 unlocked</span>
+				<span class="item"><span class="ti-dot"></span>The Hangar Cumbernauld</span>
+				<span class="item"><span class="ti-dot"></span>Top speed 27.4 km/h</span>
+				<span class="item"><span class="ti-dot"></span>Shot speed 81 km/h</span>
+				<span class="item"><span class="ti-dot"></span>412 passes completed</span>
+				<span class="item"><span class="ti-dot"></span>6.2 km covered</span>
+				<span class="item"><span class="ti-dot"></span>Accuracy 78%</span>
+				<span class="item"><span class="ti-dot"></span>New personal best</span>
+				<span class="item"><span class="ti-dot"></span>Level 14 unlocked</span>
+				<span class="item"><span class="ti-dot"></span>The Hangar Cumbernauld</span>
+			</div>
+		</div>
 
-				<div class="grid md:grid-cols-2 gap-8">
+		<section class="px-6 py-16 border-b" style="border-color: var(--line)">
+			<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-10">
+				<div>
+					<div class="stat-num">600</div>
+					<div class="eyebrow mt-3" style="color: var(--concrete-2)">Kids / site at maturity</div>
+				</div>
+				<div>
+					<div class="stat-num">£25</div>
+					<div class="eyebrow mt-3" style="color: var(--concrete-2)">Per academy session</div>
+				</div>
+				<div>
+					<div class="stat-num">7v7</div>
+					<div class="eyebrow mt-3" style="color: var(--concrete-2)">3G indoor pitch format</div>
+				</div>
+				<div>
+					<div class="stat-num">200</div>
+					<div class="eyebrow mt-3" style="color: var(--concrete-2)">Viable UK sites</div>
+				</div>
+				<div>
+					<div class="stat-num">2026</div>
+					<div class="eyebrow mt-3" style="color: var(--concrete-2)">Opening · Cumbernauld</div>
+				</div>
+			</div>
+		</section>
 
-					<!-- Academy -->
-					<div class="p-10 border border-slate-800 rounded-2xl bg-slate-950/50 hover:border-amber-400/40 transition-colors">
-						<p class={`uppercase tracking-[0.2em] text-xs font-bold mb-6 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
-							01 · For kids
-						</p>
-						<h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-6">
-							Hangar Academy
-						</h2>
-						<p class="text-slate-300 leading-relaxed text-lg mb-6">
+		<section id="what" class="px-6 py-24 sm:py-32">
+			<div class="max-w-7xl mx-auto">
+				<div class="mb-16">
+					<div class="eyebrow mb-6" style="color: var(--volt)">→ 02 / What we're building</div>
+					<h2 class="section-h2 max-w-3xl">
+						One venue.<br />Two products.<br /><span style="color: var(--volt)">One data layer.</span>
+					</h2>
+				</div>
+
+				<div class="grid md:grid-cols-2 gap-6">
+
+					<div class="p-10 border rounded-2xl" style="background: var(--ink-2); border-color: var(--line)">
+						<div class="flex items-center justify-between mb-8">
+							<div class="eyebrow" style="color: var(--volt)">01 · For kids</div>
+							<div class="mono text-xs" style="color: var(--concrete-2)">ACADEMY</div>
+						</div>
+						<h3 class="card-h mb-6">Hangar<br /><span style="color: var(--volt)">Academy.</span></h3>
+						<p class="text-lg leading-relaxed mb-5" style="color: var(--concrete)">
 							Coaching for kids 5-14, gamified end-to-end. Every player wears a tracker. Every session generates stats — top speed, sprint count, shot speed, drill accuracy. Personal bests. Leaderboards. Weekly progress reports for parents.
 						</p>
-						<p class="text-slate-400 leading-relaxed">
-							Think Strava for football, built for kids who want to see themselves get better.
+						<p class="leading-relaxed" style="color: var(--concrete-2)">
+							Strava for football, built for kids who want to see themselves get better.
 						</p>
 					</div>
 
-					<!-- Leagues -->
-					<div class="p-10 border border-slate-800 rounded-2xl bg-slate-950/50 hover:border-amber-400/40 transition-colors">
-						<p class={`uppercase tracking-[0.2em] text-xs font-bold mb-6 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
-							02 · For adults
-						</p>
-						<h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-6">
-							Hangar Leagues
-						</h2>
-						<p class="text-slate-300 leading-relaxed text-lg mb-6">
+					<div class="p-10 border rounded-2xl" style="background: var(--ink-2); border-color: var(--line)">
+						<div class="flex items-center justify-between mb-8">
+							<div class="eyebrow" style="color: var(--magenta)">02 · For adults</div>
+							<div class="mono text-xs" style="color: var(--concrete-2)">LEAGUES</div>
+						</div>
+						<h3 class="card-h mb-6">Hangar<br /><span style="color: var(--magenta)">Leagues.</span></h3>
+						<p class="text-lg leading-relaxed mb-5" style="color: var(--concrete)">
 							Football, but it's a night out. Tech-tracked shooting drills with live leaderboards. Music-led skills battle nights. Casual 7-a-side leagues. Food, drinks, sound system — built for groups.
 						</p>
-						<p class="text-slate-400 leading-relaxed">
+						<p class="leading-relaxed" style="color: var(--concrete-2)">
 							TopGolf energy, Flight Club ambition, football at the centre.
 						</p>
 					</div>
@@ -122,16 +258,13 @@ const accentBorder = 'border-amber-400';
 			</div>
 		</section>
 
-		<!-- Waitlist -->
-		<section id="waitlist" class="px-6 py-24 sm:py-32 border-t border-slate-900">
+		<section id="waitlist" class="px-6 py-24 sm:py-32 border-t" style="border-color: var(--line)">
 			<div class="max-w-3xl mx-auto text-center">
-				<p class={`uppercase tracking-[0.25em] text-xs font-bold mb-8 ${accent}`} style="font-family: 'JetBrains Mono', monospace;">
-					→ Be there first
-				</p>
-				<h2 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight mb-6">
-					Get notified when<br />we open the doors.
+				<div class="eyebrow mb-8" style="color: var(--volt)">→ 03 / Be there first</div>
+				<h2 class="section-h2 mb-8">
+					Get notified<br />when we open<br /><span style="color: var(--volt)">the doors.</span>
 				</h2>
-				<p class="text-lg text-slate-300 mb-10 max-w-xl mx-auto leading-relaxed">
+				<p class="text-lg mb-10 max-w-xl mx-auto leading-relaxed" style="color: var(--concrete-2)">
 					Founding members get early access to bookings, launch-week sessions, and lifetime discount on Academy passes.
 				</p>
 
@@ -141,40 +274,40 @@ const accentBorder = 'border-amber-400';
 						name="email"
 						required
 						placeholder="your@email.com"
-						class="flex-1 px-6 py-4 bg-slate-900 border border-slate-800 rounded-full text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
+						class="flex-1 px-6 py-4 border focus:outline-none transition-colors"
+						style="background: var(--ink-2); border-color: var(--line); color: var(--concrete)"
 					/>
 					<button
 						type="submit"
-						class={`px-7 py-4 ${accentBg} text-slate-950 font-bold rounded-full hover:bg-amber-300 transition-colors uppercase tracking-wider text-sm whitespace-nowrap`}
+						class="px-8 py-4 font-bold uppercase tracking-wider text-sm whitespace-nowrap"
+						style="background: var(--volt); color: var(--ink)"
 					>
 						Notify me
 					</button>
 				</form>
-				<p class="mt-6 text-xs text-slate-500" style="font-family: 'JetBrains Mono', monospace;">
+				<p class="mt-6 mono text-xs" style="color: var(--concrete-2)">
 					No spam. One email when we launch. Unsubscribe anytime.
 				</p>
 			</div>
 		</section>
 
-		<!-- Footer -->
-		<footer class="px-6 py-16 border-t border-slate-900">
-			<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+		<footer class="px-6 py-16 border-t" style="border-color: var(--line)">
+			<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
 				<div class="flex items-center gap-3">
-					<span class="font-black tracking-tight uppercase text-sm">
-						The Hangar<span class={accent}>.</span>
+					<span class="w-2 h-2 rounded-full" style="background: var(--volt)"></span>
+					<span class="display font-black uppercase text-sm">
+						The Hangar<span style="color: var(--volt)">.</span>
 					</span>
-					<span class="text-slate-600 text-sm" style="font-family: 'JetBrains Mono', monospace;">
-						/ thehangar.football
-					</span>
+					<span class="mono text-sm" style="color: var(--concrete-2); opacity: 0.6">/ thehangar.football</span>
 				</div>
-				<div class="flex items-center gap-6 text-sm text-slate-500" style="font-family: 'JetBrains Mono', monospace;">
+				<div class="flex items-center gap-6 mono text-xs uppercase tracking-widest" style="color: var(--concrete-2)">
 					<span>Cumbernauld · Scotland</span>
-					<span class="text-slate-700">·</span>
-					<a href="mailto:hello@thehangar.football" class="hover:text-amber-400 transition-colors">hello@thehangar.football</a>
+					<span style="opacity: 0.4">·</span>
+					<a href="mailto:hello@thehangar.football" class="transition-colors" style="color: var(--concrete-2)">hello@thehangar.football</a>
 				</div>
 			</div>
-			<div class="max-w-6xl mx-auto mt-8 pt-8 border-t border-slate-900 text-xs text-slate-600" style="font-family: 'JetBrains Mono', monospace;">
-				© 2026 The Hangar · A JP McNeil &amp; Nicky Boyle venture
+			<div class="max-w-7xl mx-auto mt-8 pt-8 border-t mono text-xs" style="border-color: var(--line); color: var(--concrete-2); opacity: 0.7">
+				© 2026 The Hangar · A JP McNeil &amp; Nicky Boyle venture · v1.0
 			</div>
 		</footer>
 
